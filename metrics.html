@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding the Metrics | Lubert Reference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="site-crest">LR</div>
+    <div class="site-title">
+      <a href="index.html">Lubert Reference</a>
+      <small>Stats &amp; History, Little League to the Show</small>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+    <a href="index.html">Players</a>
+    <a href="#">Seasons</a>
+    <a href="#">Records &amp; Leaders</a>
+    <a href="#">Awards</a>
+    <a href="mlb-comparison.html">MLB Comparison</a>
+    <a href="metrics.html">Understanding the Metrics</a>
+  </nav>
+
+  <div class="breadcrumb">
+    You are here: <a href="index.html">LR Home</a> &nbsp;&gt;&nbsp; <strong>Understanding the Metrics</strong>
+  </div>
+
+  <main class="content">
+
+    <h1 class="page-title">Understanding the Metrics</h1>
+    <p style="max-width:760px; font-size:14px;">
+      This page explains, in plain terms, what the advanced stats on this site actually
+      measure.
+    </p>
+
+    <!-- ===================== GLOSSARY ===================== -->
+    <h2 class="section-heading">Plain-Language Glossary</h2>
+
+    <div class="stat-legend" style="margin-bottom:10px;">
+      <span class="legend-title">Rate Stats — Batting</span>
+      <p style="margin:4px 0 10px; font-size:13px;"><strong>AVG (Batting Average):</strong> hits divided by at-bats. The classic "how often does he get a hit" number.</p>
+      <p style="margin:4px 0 10px; font-size:13px;"><strong>OBP (On-Base %):</strong> how often a player reaches base at all — hits, walks, and hit-by-pitches included. Better than AVG at capturing a patient hitter's value.</p>
+      <p style="margin:4px 0 10px; font-size:13px;"><strong>SLG (Slugging %):</strong> total bases per at-bat. Rewards extra-base power, not just contact.</p>
+      <p style="margin:4px 0 10px; font-size:13px;"><strong>OPS (On-Base Plus Slugging):</strong> OBP + SLG added together. A quick single-number blend of "gets on base" and "hits for power."</p>
+      <p style="margin:4px 0 10px; font-size:13px;"><strong>BABIP (Batting Average on Balls In Play):</strong> of the balls a hitter actually puts in play (excluding strikeouts and homers), how many go for hits. A very high or low BABIP compared to career norms often signals luck, not skill, is at play.</p>
+      <p style="margin:0; font-size:13px;"><strong>wOBA (Weighted On-Base Average):</strong> like OBP, but it gives each type of hit its true run value instead of treating every single, double, triple, and walk the same. A double is worth more than a single, so wOBA credits it more. It's on the same numeric scale as OBP, so a .400 wOBA reads about like a great OBP.</p>
+    </div>
+
+    <div class="stat-legend" style="margin-bottom:10px;">
+      <span class="legend-title">Rate Stats — Pitching</span>
+      <p style="margin:4px 0 10px; font-size:13px;"><strong>ERA (Earned Run Average):</strong> earned runs allowed per 9 innings. Lower is better — it's the traditional headline pitching number.</p>
+      <p style="margin:4px 0 10px; font-size:13px;"><strong>WHIP (Walks + Hits per Inning Pitched):</strong> how many baserunners a pitcher allows per inning. Lower means fewer people on base against him.</p>
+      <p style="margin:0; font-size:13px;"><strong>FIP (Fielding Independent Pitching):</strong> estimates a pitcher's ERA using only the outcomes he directly controls — strikeouts, walks, hit-by-pitches, and home runs — and removes the influence of the defense behind him. If FIP is a lot lower than ERA, the pitcher may have been unlucky (bad defense or bad bounces); if FIP is a lot higher than ERA, he may have been lucky.</p>
+    </div>
+
+    <div class="stat-legend">
+      <span class="legend-title">The Big Picture Stat</span>
+      <p style="margin:0; font-size:13px;"><strong>LWAR (Lubert Wins Above Replacement):</strong> boils a whole season into one number — roughly, how many extra wins that player's performance was worth compared to a readily available replacement-level player. It bundles together everything above (wOBA for hitters, FIP for pitchers) into a single "how good was this season" score. See the LWAR scale on each player's page for how to read the number.</p>
+    </div>
+
+    <p style="font-size:12px; max-width:760px;">
+      Want to see how a player's LWAR stacks up against real MLB seasons, scaled to a
+      full 162-game year? Check the <a href="mlb-comparison.html">MLB Comparison</a> tab.
+    </p>
+
+  </main>
+
+  <footer class="site-footer">
+    Lubert Reference &middot; A private family project, built in the style of Baseball-Reference.com &middot; Not affiliated with Sports Reference LLC
+  </footer>
+
+</div>
+</body>
+</html>

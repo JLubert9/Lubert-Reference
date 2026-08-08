@@ -1,0 +1,542 @@
+/* ============================================================
+   Family Baseball Register — shared stylesheet
+   Visual identity modeled closely on Baseball-Reference.com
+   ============================================================ */
+
+:root {
+  --br-maroon: #4d383b;
+  --br-maroon-dark: #3a2a2c;
+  --br-red: #86081a;
+  --br-red-dark: #6b0615;
+  --br-cream: #fefefe;
+  --br-bg: #ffffff;
+  --br-page-bg: #f6f4ef;
+  --br-border: #d8d2c4;
+  --br-stripe: #f2efe6;
+  --br-stripe-dark: #e9e4d6;
+  --br-text: #222222;
+  --br-text-muted: #55504a;
+  --br-link: #0b4d8c;
+  --br-link-visited: #5b3a86;
+  --br-gold: #b8945a;
+  --font-body: Arial, Helvetica, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--br-page-bg);
+  color: var(--br-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+a {
+  color: var(--br-link);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+a:visited { color: var(--br-link-visited); }
+
+img { max-width: 100%; display: block; }
+
+.page-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--br-bg);
+  min-height: 100vh;
+  box-shadow: 0 0 0 1px var(--br-border);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--br-maroon);
+  color: #f2ede2;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.site-crest {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--br-red);
+  color: #f2ede2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 18px;
+  border: 2px solid var(--br-gold);
+  flex-shrink: 0;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  color: #f2ede2;
+}
+
+.site-title a { color: inherit; }
+.site-title small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: normal;
+  color: #cfc2bb;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---------- Nav ---------- */
+.site-nav {
+  background: var(--br-red);
+  display: flex;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  color: #f7e9e2;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.site-nav a:hover {
+  background: var(--br-red-dark);
+  text-decoration: none;
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb {
+  padding: 8px 24px;
+  font-size: 12px;
+  color: var(--br-text-muted);
+  border-bottom: 1px solid var(--br-border);
+  background: var(--br-stripe);
+}
+.breadcrumb strong { color: var(--br-text); }
+
+/* ---------- Main content ---------- */
+.content {
+  padding: 20px 24px 40px;
+}
+
+h1.page-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 0 0 4px;
+  color: var(--br-maroon);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--br-maroon);
+  border-bottom: 2px solid var(--br-red);
+  padding-bottom: 4px;
+  margin: 30px 0 12px;
+}
+
+/* ---------- Home: player grid ---------- */
+.grid-intro {
+  font-size: 14px;
+  color: var(--br-text-muted);
+  margin: 4px 0 20px;
+  max-width: 640px;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 16px;
+}
+
+.player-card {
+  text-align: center;
+  border: 1px solid var(--br-border);
+  background: var(--br-stripe);
+  border-radius: 3px;
+  padding: 10px 6px 8px;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.player-card:hover {
+  box-shadow: 0 3px 10px rgba(77, 56, 59, 0.25);
+  transform: translateY(-2px);
+}
+.player-card a { display: block; }
+.player-card .headshot-wrap {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--br-gold);
+  background: var(--br-maroon);
+}
+.player-card .headshot-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.player-card .player-name {
+  font-size: 12.5px;
+  font-weight: bold;
+  color: var(--br-link);
+}
+.player-card:hover .player-name { text-decoration: underline; }
+
+/* ---------- Player bio block ---------- */
+.player-header {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding: 14px 0 4px;
+}
+
+.headshot-col {
+  display: flex;
+  gap: 8px;
+}
+.headshot-col .headshot-wrap {
+  width: 130px;
+  height: 130px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid var(--br-gold);
+  background: var(--br-maroon);
+}
+.headshot-col .headshot-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+.bio-col { flex: 1; min-width: 280px; }
+
+.bio-col h1 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  margin: 0 0 6px;
+  color: var(--br-maroon);
+}
+
+.bio-line { margin: 3px 0; font-size: 14px; }
+.bio-line strong { color: var(--br-text); }
+
+.awards-strip {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.award-badge {
+  background: var(--br-maroon);
+  color: #f2ede2;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--br-gold);
+}
+
+.uniform-number {
+  display: inline-block;
+  margin-top: 10px;
+  background: var(--br-red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 20px;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+/* ---------- Summary snapshot ---------- */
+.summary-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--br-stripe);
+  border: 1px solid var(--br-border);
+  border-radius: 3px;
+}
+.summary-box .summary-label {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--br-text-muted);
+  margin-bottom: 8px;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  gap: 10px;
+}
+.summary-stat { text-align: center; }
+.summary-stat .val {
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--br-maroon);
+  font-family: var(--font-display);
+}
+.summary-stat .lbl {
+  font-size: 10.5px;
+  color: var(--br-text-muted);
+  text-transform: uppercase;
+}
+
+/* ---------- Stat tables ---------- */
+.table-scroll { overflow-x: auto; margin-bottom: 6px; }
+
+table.stats {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+table.stats caption {
+  text-align: left;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 4px 2px;
+  color: var(--br-maroon);
+}
+
+table.stats th, table.stats td {
+  padding: 4px 7px;
+  border-bottom: 1px solid var(--br-border);
+  text-align: center;
+}
+
+table.stats th {
+  background: var(--br-maroon);
+  color: #f2ede2;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+}
+
+table.stats td:first-child,
+table.stats th:first-child {
+  text-align: left;
+}
+
+table.stats tbody tr:nth-child(even) { background: var(--br-stripe); }
+table.stats tbody tr:hover { background: #e9dfd4; }
+
+table.stats tr.totals-row {
+  font-weight: bold;
+  background: var(--br-stripe-dark) !important;
+  border-top: 2px solid var(--br-maroon);
+}
+
+.stat-lead { font-weight: bold; }
+.stat-mlLead { font-style: italic; font-weight: bold; }
+
+.tab-toggle {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.tab-toggle button {
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border: 1px solid var(--br-border);
+  background: var(--br-stripe);
+  color: var(--br-text-muted);
+  border-radius: 3px 3px 0 0;
+  cursor: pointer;
+}
+.tab-toggle button.active {
+  background: var(--br-maroon);
+  color: #f2ede2;
+  border-color: var(--br-maroon);
+}
+
+/* ---------- Stat legends ---------- */
+.stat-legend {
+  background: var(--br-stripe);
+  border: 1px solid var(--br-border);
+  border-radius: 3px;
+  padding: 8px 14px;
+  margin: 6px 0 24px;
+  font-size: 11.5px;
+  color: var(--br-text-muted);
+}
+.stat-legend .legend-title {
+  font-weight: bold;
+  color: var(--br-maroon);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  display: block;
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2px 18px;
+}
+.legend-grid span.abbr { font-weight: bold; color: var(--br-text); }
+
+/* ---------- LWAR scale ---------- */
+.lwar-scale {
+  border: 1px solid var(--br-border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 10px 0 24px;
+}
+.lwar-scale table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.lwar-scale th {
+  background: var(--br-maroon);
+  color: #f2ede2;
+  padding: 6px 10px;
+  text-align: left;
+}
+.lwar-scale td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--br-border);
+}
+.lwar-scale tr:last-child td { border-bottom: none; }
+.lwar-scale tr:nth-child(even) td { background: var(--br-stripe); }
+.lwar-scale .tier-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* ---------- MLB Comparison tab ---------- */
+.player-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 20px;
+  flex-wrap: wrap;
+}
+.player-picker select {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 7px 12px;
+  border: 1px solid var(--br-border);
+  border-radius: 3px;
+  background: var(--br-stripe);
+  color: var(--br-text);
+}
+.player-picker label {
+  font-weight: bold;
+  color: var(--br-maroon);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.season-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.season-tabs button {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border: 1px solid var(--br-border);
+  background: var(--br-stripe);
+  color: var(--br-text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.season-tabs button.active {
+  background: var(--br-maroon);
+  color: #f2ede2;
+  border-color: var(--br-maroon);
+}
+
+.tier-card {
+  border: 1px solid var(--br-border);
+  border-left: 8px solid var(--br-gold);
+  border-radius: 3px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  background: var(--br-stripe);
+}
+.tier-card .tier-heading {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--br-maroon);
+  margin: 0 0 4px;
+}
+.tier-card .tier-value {
+  font-size: 13px;
+  color: var(--br-text-muted);
+  margin: 0 0 8px;
+}
+.tier-card .tier-anchors {
+  font-size: 13px;
+  margin: 0;
+}
+.tier-card .tier-anchors strong { color: var(--br-text); }
+
+.tier-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 14px 0 20px;
+  border: 1px solid var(--br-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.tier-ladder .tier-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  background: var(--br-bg);
+}
+.tier-ladder .tier-row.current {
+  background: var(--br-maroon);
+  color: #f2ede2;
+  font-weight: bold;
+}
+.tier-ladder .tier-row .tier-name { width: 170px; flex-shrink: 0; }
+.tier-ladder .tier-row .tier-range { width: 90px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+/* ---------- FAQ ---------- */
+.faq-item { margin-bottom: 12px; }
+.faq-item h3 {
+  font-size: 14px;
+  margin: 0 0 3px;
+  color: var(--br-maroon);
+}
+.faq-item p { margin: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--br-maroon);
+  color: #cfc2bb;
+  font-size: 11.5px;
+  padding: 16px 24px;
+  text-align: center;
+}
+.site-footer a { color: #f2ede2; }
+
+@media (max-width: 640px) {
+  .player-header { flex-direction: column; }
+  .site-title { font-size: 18px; }
+}
